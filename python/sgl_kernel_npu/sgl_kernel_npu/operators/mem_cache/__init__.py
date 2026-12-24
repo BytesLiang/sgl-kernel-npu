@@ -34,6 +34,7 @@ from .scatter_nd_update import scatter_nd_update_
 from .scatter_pa_kv_cache import scatter_pa_kv_cache
 from .shm_allocator import create_shm_tensor, free_shm
 from .slot_map_lookup import slot_map_lookup
+from .store_index_k_with_scale import store_index_k_with_scale
 from .store_kv_cache_prefix_valid import store_kv_cache_prefix_valid
 from .unidex_copy import unidex_copy_inplace
 
@@ -67,6 +68,7 @@ __all__ = [
     "scatter_nd_update_",
     "scatter_pa_kv_cache",
     "slot_map_lookup",
+    "store_index_k_with_scale",
     "store_kv_cache_prefix_valid",
     "transfer_kv_all_layer_kv_split",
     "transfer_kv_all_layer_kv_split_lf_pf",
