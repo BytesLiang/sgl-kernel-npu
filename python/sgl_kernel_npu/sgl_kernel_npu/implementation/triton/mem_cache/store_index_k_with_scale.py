@@ -42,7 +42,11 @@ def _store_index_k_with_scale_kernel(
     SCALE_BYTES: tl.constexpr,
 ):
     pid = tl.program_id(0)
-    for row in range(pid, num_rows, tl.num_programs(0)):
+    # Keep input reads contiguous even when loc scatters writes across pages.
+    rows_per_core = tl.cdiv(num_rows, tl.num_programs(0))
+    start = pid * rows_per_core
+    end = tl.minimum(start + rows_per_core, num_rows)
+    for row in range(start, end):
         _store_index_row(cache, loc, keys, scales, row, PAGE_SIZE, SCALE_BYTES)
 
 
